@@ -40,7 +40,7 @@
 | --- | --- |
 | 回环与局域网地址 | `DIRECT` |
 | Tailscale | 控制面直连，内网设备（`ts.net`、`100.64.0.0/10`、`fd7a:115c:a1e0::/48`）走内置 `TAILSCALE` 隧道 |
-| Apple Intelligence、Copilot、主流海外 AI、Google / YouTube、GitHub、Cloudflare 及常见海外社交/内容站点 | `PROXY`（首页当前节点） |
-| 国内主流应用、Apple、Microsoft、PayPal、Steam 常规服务 | `DIRECT` |
+| Apple Intelligence / Siri / TestFlight、Copilot / OneDrive 网页版、Steam 社区与商店、主流海外 AI、Google / YouTube、GitHub、Cloudflare 及常见海外社交/流媒体/工具 | `PROXY`（首页当前节点） |
+| 国内主流应用、Apple、Microsoft、PayPal 及 Steam 下载与常规服务 | `DIRECT` |
 | 中国大陆域名（`.cn`）与 IP（`GEOIP,CN`） | 未命中前序规则时直连 |
 | 其余流量 | `Final`，可选 `PROXY` 或 `DIRECT` |
