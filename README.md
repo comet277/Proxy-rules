@@ -29,9 +29,10 @@
 
 ### 使用
 
-1. 在首页通过订阅导入节点，在「配置」页导入 [shadowrocket.conf](shadowrocket.conf) 并点击「使用配置」。
-2. 首页全局路由切到「配置」模式，手动选择 `Proxies`（包含全部节点并自动过滤流量/到期等提示节点）与 `Final` 的出口。
-3. 如需使用 Tailscale，在 Shadowrocket 设置中开启内置 Tailscale 并登录，无需同时开启独立 Tailscale 客户端。
+1. 在首页通过订阅导入节点，在「配置」页点右上角 `➕` 导入远程配置链接（或导入本地 [shadowrocket.conf](shadowrocket.conf)）并点击「使用配置」。
+2. 首页全局路由切到「配置」模式；直接点击首页节点即可切换所有代理流量的出口，兜底分组 `Final` 可选 `PROXY` 或 `DIRECT`。
+3. 后续更新规则并推送到 GitHub 后，在 Shadowrocket「配置」页更新该配置即可拉取最新版本。
+4. 如需使用 Tailscale，在 Shadowrocket 设置中开启内置 Tailscale 并登录，无需同时开启独立 Tailscale 客户端。
 
 ### 分流
 
@@ -39,7 +40,7 @@
 | --- | --- |
 | 回环与局域网地址 | `DIRECT` |
 | Tailscale | 控制面直连，内网设备（`ts.net`、`100.64.0.0/10`、`fd7a:115c:a1e0::/48`）走内置 `TAILSCALE` 隧道 |
-| Apple Intelligence、Copilot、主流海外 AI、Google / YouTube、GitHub、Cloudflare 及常见海外社交/内容站点 | `Proxies` |
+| Apple Intelligence、Copilot、主流海外 AI、Google / YouTube、GitHub、Cloudflare 及常见海外社交/内容站点 | `PROXY`（首页当前节点） |
 | 国内主流应用、Apple、Microsoft、PayPal、Steam 常规服务 | `DIRECT` |
 | 中国大陆域名（`.cn`）与 IP（`GEOIP,CN`） | 未命中前序规则时直连 |
-| 其余流量 | `Final`，可选 `Proxies` 或 `DIRECT` |
+| 其余流量 | `Final`，可选 `PROXY` 或 `DIRECT` |
