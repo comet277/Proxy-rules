@@ -216,6 +216,7 @@ rules:
 
   #自定义域名
   - DOMAIN-KEYWORD,girigirilove,DIRECT
+  - DOMAIN,mod.io,Proxies
 
   #cloudflare域名
   - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
