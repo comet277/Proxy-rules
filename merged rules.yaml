@@ -118,6 +118,12 @@ rules:
   - AND,((PROCESS-NAME,FSD-Win64-Shipping.exe),(DOMAIN,thumb.modcdn.io)),Steam
   - PROCESS-NAME,FSD-Win64-Shipping.exe,DIRECT
 
+  # Zotero 进程（官方云同步与 S3 附件存储走 Proxies，其余如国内 WebDAV / 校园网直连）
+  - AND,((PROCESS-NAME,zotero.exe),(DOMAIN-SUFFIX,zotero.org)),Proxies
+  - AND,((PROCESS-NAME,zotero.exe),(DOMAIN-SUFFIX,zotero.net)),Proxies
+  - AND,((PROCESS-NAME,zotero.exe),(DOMAIN-SUFFIX,amazonaws.com)),Proxies
+  - PROCESS-NAME,zotero.exe,DIRECT
+
   # 国内应用进程直连
   - PROCESS-NAME,QQ.exe,DIRECT
   - PROCESS-NAME,Weixin.exe,DIRECT
@@ -143,7 +149,6 @@ rules:
   - PROCESS-NAME,YoudaoDictHelper.exe,DIRECT
   - PROCESS-NAME,YoudaoDesktopHelper.exe,DIRECT
   - PROCESS-NAME,YoudaoProxyServer.exe,DIRECT
-  - PROCESS-NAME,zotero.exe,DIRECT
   - PROCESS-NAME,BaiduNetdisk.exe,DIRECT
   - PROCESS-NAME,BaiduNetdiskHost.exe,DIRECT
   - PROCESS-NAME,BaiduNetdiskRender.exe,DIRECT
