@@ -164,6 +164,8 @@ rules:
   - PROCESS-NAME,Antigravity IDE.exe,AI
   - PROCESS-PATH-WILDCARD,*\antigravity\resources\bin\language_server.exe,AI
   - PROCESS-NAME,claude.exe,AI
+  - PROCESS-NAME,Gemini.exe,AI
+  - PROCESS-NAME,GeminiAppLauncher.exe,AI
 
 # Git 进程
   - PROCESS-NAME,git.exe,Proxies
