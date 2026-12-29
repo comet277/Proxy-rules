@@ -1,0 +1,97 @@
+# Clash Verge Rev DNS Config (适用于校园网与校外通用环境)
+# 用法：复制本文件覆盖 Clash Verge 的 dns_config.yaml，并在 Clash Verge「设置 -> Clash 设置」中开启「覆写 DNS」
+
+dns:
+  enable: true
+  ipv6: true
+  # 使用 1053 避免与 Windows / Tailscale 等服务的 53 端口冲突；TUN 模式下 dns-hijack 会自动接管 53 端口
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: 2001:2::0/64
+  fake-ip-filter-mode: blacklist
+  prefer-h3: false
+  respect-rules: false
+  use-hosts: true
+  use-system-hosts: false
+  # 不走 Fake-IP 的域名：局域网、校园网、Tailscale、系统联网检测、NTP/STUN 及常用国内媒体客户端
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.localdomain'
+    - '*.arpa'
+    - '*.home.arpa'
+    - '*.localhost'
+    - '*.shu.edu.cn'
+    - '+.ts.net'
+    - '*.tailscale.com'
+    - '*.tailscale.io'
+    - '*.msftconnecttest.com'
+    - '*.msftncsi.com'
+    - '*.ipv6.microsoft.com'
+    - 'localhost.ptlogin2.qq.com'
+    - 'time.*.com'
+    - 'time.*.gov'
+    - 'time.*.edu.cn'
+    - 'time.*.apple.com'
+    - 'ntp.*.com'
+    - '*.time.edu.cn'
+    - '*.ntp.org.cn'
+    - '+.pool.ntp.org'
+    - 'stun.*.*'
+    - 'stun.*.*.*'
+    - 'www.bilibili.com'
+    - 'api.bilibili.com'
+    - 'a.w.bilicdn1.com'
+    - 'music.163.com'
+    - '*.music.163.com'
+    - '*.126.net'
+    - 'y.qq.com'
+    - '*.y.qq.com'
+    - 'streamoc.music.tc.qq.com'
+    - 'mobileoc.music.tc.qq.com'
+    - 'isure.stream.qqmusic.qq.com'
+    - 'dl.stream.qqmusic.qq.com'
+    - 'aqqmusic.tc.qq.com'
+    - 'amobile.music.tc.qq.com'
+    - '+.market.xiaomi.com'
+    - 'www.douyu.com'
+    - 'activityapi.huya.com'
+  # 仅使用 system 与纯 IP，负责引导解析 DoH 域名；system 在校自动用校园 DNS，离校自动切路由器 DNS
+  default-nameserver:
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
+    - 2400:3200::1
+  # 专门用于解析机场节点域名，修复原订阅指向 127.0.0.1:7874 的自递归问题
+  proxy-server-nameserver:
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
+  # 直连规则优先使用低延迟本地/UDP DNS，避免每次新建连接等待 DoH TLS 握手
+  direct-nameserver:
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver-follow-policy: false
+  # 常规上游 DNS：移除在国内易污染/超时的 8.8.8.8，以低延迟本地/国内 UDP 为主、纯 IP DoH 兜底
+  nameserver:
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+  # 校内、私网与 Tailscale 域名强制交给系统 DNS
+  nameserver-policy:
+    'geosite:private': system
+    '+.edu.cn': system
+    '+.ts.net': system
+  # Fake-IP + no-resolve 模式下，命中代理的海外域名由远端节点解析，无需慢速 fallback
+  fallback: []
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+    domain: []
+hosts: {}
