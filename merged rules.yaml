@@ -50,6 +50,10 @@ proxy-groups:
     type: select
     proxies: *application-proxies
 
+  - name: Scholar
+    type: select
+    proxies: *application-proxies
+
   - name: HK
     type: select
     include-all-proxies: true
@@ -224,6 +228,7 @@ rules:
   #自定义域名
   - DOMAIN-KEYWORD,girigirilove,DIRECT
   - DOMAIN,mod.io,Proxies
+  - DOMAIN,flowercloud.net,Proxies
 
   #cloudflare域名
   - DOMAIN-SUFFIX,cloudflare.com,Cloudflare
@@ -251,6 +256,12 @@ rules:
   - GEOSITE,apple,Apple
   - GEOSITE,microsoft,Microsoft
   - GEOSITE,google,Google
+
+  # 学术域名（国内学术库直连；海外主流出版商走 Scholar 组便于校园网一键切 DIRECT；补充未收录的会议站点）
+  - GEOSITE,category-scholar-cn,DIRECT
+  - GEOSITE,category-scholar-!cn,Scholar
+  - DOMAIN-SUFFIX,roboticsproceedings.org,Scholar
+  - DOMAIN-SUFFIX,roboticsconference.org,Scholar
 
   # 中国大陆域名和已知目标 IP 直连
   - GEOSITE,cn,DIRECT
