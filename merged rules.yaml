@@ -251,6 +251,21 @@ rules:
   - GEOSITE,discord,Proxies
   - GEOSITE,wikimedia,Proxies
 
+  # OneDrive 网页端
+  - DOMAIN-SUFFIX,onedrive.com,Proxies
+  - DOMAIN-SUFFIX,onedrive.live.com,Proxies
+  - DOMAIN-SUFFIX,onedrive.cloud.microsoft,Proxies
+  - DOMAIN-SUFFIX,1drv.com,Proxies
+  - DOMAIN-SUFFIX,1drv.ms,Proxies
+  - DOMAIN-SUFFIX,livefilestore.com,Proxies
+  - DOMAIN-SUFFIX,storage.live.com,Proxies
+  - DOMAIN-SUFFIX,photos.live.com,Proxies
+  - DOMAIN-SUFFIX,microsoftpersonalcontent.com,Proxies
+  - DOMAIN-SUFFIX,oneclient.sfx.ms,Proxies
+  - DOMAIN-SUFFIX,sharepoint.com,Proxies
+  - DOMAIN-SUFFIX,sharepointonline.com,Proxies
+  - DOMAIN-SUFFIX,spoprod-a.akamaihd.net,Proxies
+
   # 其他应用域名
   - GEOSITE,paypal,Paypal
   - GEOSITE,apple,Apple
